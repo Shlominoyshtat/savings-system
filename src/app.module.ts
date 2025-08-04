@@ -6,6 +6,8 @@ import { UserModule } from './user/user.module';
 import { ShiftsModule } from './shifts/shifts.module';
 import { AssignmentsModule } from './assignments/assignments.module';
 import { AuthModule } from './auth/auth.module';
+import { User } from './user/entities/user.entity';
+import { Task } from './shifts/entities/task.entity';
 
 @Module({
   imports: [
@@ -16,8 +18,8 @@ import { AuthModule } from './auth/auth.module';
       username: 'root',
       password: '',
       database: 'nest',
-      entities: [],
-      synchronize: false,
+      entities: [User,Task],
+      synchronize: true,
     }),
     UserModule,
     ShiftsModule,
