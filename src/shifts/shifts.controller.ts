@@ -16,7 +16,10 @@ export class ShiftsController {
   findAll() {
     return this.shiftsService.findAll();
   }
-
+  @Get('withSoliders')
+   getAll(){
+    return this.shiftsService.getAllTask()
+   }
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.shiftsService.findOne(+id);

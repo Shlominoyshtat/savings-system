@@ -3,9 +3,19 @@ import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 
-@Controller('user')
+@Controller('users')
 export class UserController {
   constructor(private readonly userService: UserService) {}
+
+  @Get()
+  getAll(){
+    return this.userService.getUsers()
+  }
+
+  @Post()
+  add(@Body('name') name:string){
+    return this.userService.addUser(name);
+  }
 
   @Post('create')
   create(@Body() createUserDto: CreateUserDto) {

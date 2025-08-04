@@ -1,9 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { CreateShiftDto } from './dto/create-shift.dto';
 import { UpdateShiftDto } from './dto/update-shift.dto';
+import { Task } from './entities/task.entity';
 
 @Injectable()
 export class ShiftsService {
+  async getAllTask(){
+    return Task.find({relations: ['solider']});
+  }
+
   create(createShiftDto: CreateShiftDto) {
     return 'This action adds a new shift';
   }
